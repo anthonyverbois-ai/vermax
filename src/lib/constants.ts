@@ -56,17 +56,6 @@ export const BUSINESS = {
       { label: "Torchon", plie: "1 €", repasse: "1,50 €" },
       { label: "Nappe", plie: "3 €", repasse: "5 €" },
     ],
-    vetements: [
-      { label: "T-shirt / débardeur", plie: "3 €", repasse: "4 €" },
-      { label: "Polo", plie: "3 €", repasse: "4 €" },
-      { label: "Chemise / chemisier", plie: "4 €", repasse: "6 €" },
-      { label: "Pull / sweat", plie: "4 €", repasse: "5 €" },
-      { label: "Jean / pantalon", plie: "4 €", repasse: "6 €" },
-      { label: "Short", plie: "3 €", repasse: "4 €" },
-      { label: "Veste légère lavable", plie: "6 €", repasse: "8 €" },
-      { label: "Doudoune*", plie: "12 €", repasse: null },
-      { label: "Robe", plie: "8 €", repasse: null },
-    ],
     forfaits: [
       { name: "Petite panière", poids: "Jusqu'à 3 kg", plie: "15 €", repasse: "25 €" },
       { name: "Panière moyenne", poids: "Jusqu'à 5 kg", plie: "25 €", repasse: "40 €" },

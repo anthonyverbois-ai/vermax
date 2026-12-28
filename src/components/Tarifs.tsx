@@ -4,7 +4,6 @@ import {
   Truck,
   BedDouble,
   Bath,
-  Shirt,
   ShoppingBasket,
   type LucideIcon,
 } from "lucide-react";
@@ -71,22 +70,19 @@ function Hublot({ label, price }: { label: string; price: string }) {
 function ColonneTarif({
   icon: Icon,
   titre,
-  note,
   children,
 }: {
   icon: LucideIcon;
   titre: string;
-  note?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <div className="p-6 lg:px-7">
+    <div className="p-6 md:px-7">
       <div className="flex items-center gap-3 mb-2">
         <Icon className="text-primary" size={26} aria-hidden="true" />
         <h4 className="font-titre text-2xl font-semibold text-text-dark">{titre}</h4>
       </div>
       {children}
-      {note && <p className="mt-4 text-sm text-text-light italic">{note}</p>}
     </div>
   );
 }
@@ -137,7 +133,7 @@ const versLignes = (articles: readonly ArticleDouble[]) =>
   articles.map((a) => ({ key: a.label, label: a.label, plie: a.plie, repasse: a.repasse }));
 
 export default function Tarifs() {
-  const { laverie, literie, lingeMaison, vetements, forfaits } = BUSINESS.pricing;
+  const { laverie, literie, lingeMaison, forfaits } = BUSINESS.pricing;
   const lavages = laverie.filter((item) => item.label.startsWith("Lavage"));
   const autres = laverie.filter((item) => !item.label.startsWith("Lavage"));
 
@@ -171,7 +167,7 @@ export default function Tarifs() {
           Rapide et facile d&apos;utilisation · Linge propre et qui sent bon
         </p>
 
-        {/* Blanchisserie : une seule feuille de tarifs, trois colonnes */}
+        {/* Blanchisserie : une seule feuille de tarifs, deux colonnes */}
         <div className="mt-16 md:mt-20">
           <TitreBloc
             icon={Truck}
@@ -179,7 +175,7 @@ export default function Tarifs() {
             sousTitre="Tarifs à la pièce · Ramassage et livraison inclus dans un rayon de 10 km"
           />
 
-          <div className="mt-8 bg-white rounded-xl shadow-sm grid max-w-xl mx-auto divide-y divide-secondary-dark lg:max-w-none lg:grid-cols-3 lg:divide-y-0 lg:divide-x">
+          <div className="mt-8 bg-white rounded-xl shadow-sm grid max-w-xl mx-auto divide-y divide-secondary-dark md:max-w-4xl md:grid-cols-2 md:divide-y-0 md:divide-x">
             <ColonneTarif icon={BedDouble} titre="Literie">
               <ul>
                 {literie.map((item) => (
@@ -190,20 +186,6 @@ export default function Tarifs() {
 
             <ColonneTarif icon={Bath} titre="Linge de maison">
               <TableauPlieRepasse lignes={versLignes(lingeMaison)} />
-            </ColonneTarif>
-
-            <ColonneTarif
-              icon={Shirt}
-              titre="Vêtements"
-              note={
-                <>
-                  * Lavable en machine uniquement
-                  <br />
-                  Pour toute autre demande, sur devis.
-                </>
-              }
-            >
-              <TableauPlieRepasse lignes={versLignes(vetements)} />
             </ColonneTarif>
           </div>
         </div>
