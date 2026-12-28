@@ -1,6 +1,3 @@
-"use client";
-
-import { Sparkles } from "lucide-react";
 import Image from "next/image";
 import { BUSINESS } from "@/lib/constants";
 import Bulles from "./Bulles";
@@ -33,57 +30,34 @@ export default function InstagramFeed() {
     <section id="instagram" className="py-16 md:py-20 bg-white border-t border-secondary-dark/30 relative">
       <Bulles variante={5} />
       <div className="relative z-10 max-w-5xl mx-auto px-4">
-        {/* En-tête de section (sans le badge "Feed Instagram en direct") */}
-        <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-          <h2 className="text-3xl font-extrabold text-text-dark sm:text-4xl tracking-tight">
+        <div className="text-center mb-10 max-w-xs sm:max-w-none mx-auto text-balance">
+          <h2 className="font-titre text-4xl md:text-5xl font-semibold text-text-dark mb-2">
             Suivez-nous sur Instagram
           </h2>
-
-          <p className="text-text-light text-base sm:text-lg font-medium">
-            Plongez dans les coulisses de La Pause Laverie !
-          </p>
+          <p className="text-text-light">Plongez dans les coulisses de La Pause Laverie !</p>
         </div>
 
-        {/* Carte Profil Instagram avec l'identité visuelle propre à Instagram (Gradient & Style moderne) */}
-        <div className="bg-white rounded-3xl p-8 shadow-xl shadow-rose-500/10 border border-slate-200/80 max-w-lg mx-auto text-center space-y-6 transition-all hover:shadow-2xl hover:shadow-rose-500/15">
-          {/* Avatar avec anneau dégradé Instagram */}
-          <div className="relative inline-block p-1.5 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 shadow-md shadow-rose-500/20">
-            <div className="bg-white p-1 rounded-full">
-              <Image
-                src="/images/newlogo.png"
-                alt={BUSINESS.name}
-                width={80}
-                height={80}
-                className="rounded-full object-contain h-20 w-20"
-              />
-            </div>
-          </div>
-
-          {/* Informations du compte */}
-          <div className="space-y-1">
-            <div className="flex items-center justify-center gap-1.5">
-              <h3 className="font-extrabold text-text-dark text-xl sm:text-2xl tracking-tight">
-                {BUSINESS.instagram.name}
-              </h3>
-              <Sparkles size={18} className="text-amber-500 fill-amber-500" />
-            </div>
-            <p className="text-sm font-semibold text-rose-600">{BUSINESS.instagram.handle}</p>
-            <p className="text-xs text-text-light/80 pt-1 font-medium">
-              Laverie libre-service &amp; Blanchisserie • Compiègne
-            </p>
-          </div>
-
-          {/* Bouton S'abonner aux couleurs dégradées Instagram */}
-          <div className="pt-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 text-center sm:text-left">
+          <Image
+            src="/images/newlogo.png"
+            alt=""
+            width={112}
+            height={112}
+            className="h-28 w-28 object-contain"
+          />
+          <div>
+            <h3 className="font-titre text-3xl font-semibold text-text-dark">
+              {BUSINESS.instagram.handle}
+            </h3>
+            <p className="text-text-light max-w-xs sm:max-w-none text-balance">Laverie libre-service &amp; Blanchisserie, Compiègne</p>
             <a
               href={BUSINESS.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:opacity-95 transition-all shadow-lg shadow-rose-500/30 hover:shadow-xl hover:shadow-rose-500/40 active:scale-98"
-              aria-label="S'abonner à La Pause Laverie sur Instagram"
+              className="mt-4 inline-flex items-center gap-2.5 bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors shadow-sm"
             >
               <InstagramIcon size={20} />
-              <span>S&apos;abonner</span>
+              Voir notre compte Instagram
             </a>
           </div>
         </div>

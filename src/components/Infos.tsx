@@ -29,7 +29,7 @@ export default function Infos() {
     <section id="contact" className="py-16 md:py-20 bg-white border-t border-secondary-dark/30 relative">
       <Bulles variante={3} />
       <div className="relative z-10 max-w-5xl mx-auto px-4">
-        <h2 className="text-3xl font-semibold text-text-dark text-center mb-10">
+        <h2 className="font-titre text-4xl md:text-5xl font-semibold text-text-dark text-center mb-10">
           Nous trouver
         </h2>
 
@@ -77,14 +77,14 @@ export default function Infos() {
             </div>
 
             <div className="flex items-start gap-3">
-              <InstagramIcon className="text-rose-600 mt-1 shrink-0" size={22} aria-hidden="true" />
+              <InstagramIcon className="text-primary mt-1 shrink-0" size={22} aria-hidden="true" />
               <div>
                 <p className="font-semibold text-text-dark">Instagram</p>
                 <a
                   href={BUSINESS.instagram.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-rose-600 hover:text-rose-700 font-medium transition-colors"
+                  className="text-primary hover:text-primary-dark transition-colors"
                   aria-label={`Visiter le compte Instagram ${BUSINESS.instagram.handle}`}
                 >
                   {BUSINESS.instagram.handle}

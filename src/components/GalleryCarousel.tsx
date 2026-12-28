@@ -93,10 +93,9 @@ export default function GalleryCarousel() {
       <Bulles variante={2} />
       <div className="relative z-10 max-w-5xl mx-auto px-4">
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-semibold text-text-dark mb-3">
+          <h2 className="font-titre text-4xl md:text-5xl font-semibold text-text-dark">
             Nos Locaux
           </h2>
-          <div className="w-16 h-1 bg-primary mx-auto rounded-full" />
         </div>
 
         {/* Main Carousel Frame */}

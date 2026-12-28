@@ -38,7 +38,7 @@ export default function Footer() {
             className="text-white/80 hover:text-white transition-colors flex items-center gap-1.5"
             aria-label="Voir notre profil Instagram"
           >
-            <InstagramIcon size={16} className="text-rose-400" />
+            <InstagramIcon size={16} />
             <span>{BUSINESS.instagram.handle}</span>
           </a>
           <a

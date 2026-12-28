@@ -3,11 +3,15 @@
 @theme {
   --color-primary: #4A7C59;
   --color-primary-dark: #3A6147;
+  --color-primary-deep: #26381A;
   --color-secondary: #F5F0E8;
   --color-secondary-dark: #E8E0D0;
   --color-text-dark: #2D2D2D;
-  --color-text-light: #6B7280;
-  --font-sans: var(--font-inter);
+  --color-text-light: #5B6270;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #1EBE5D;
+  --font-sans: var(--font-barlow);
+  --font-titre: var(--font-barlow-condensed);
 }
 
 :root {
@@ -18,11 +22,13 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  /* L'en-tête reste collé en haut : les ancres s'arrêtent en dessous */
+  scroll-padding-top: 3rem;
 }
 
 /* Bulles de savon décoratives (composant Bulles) */

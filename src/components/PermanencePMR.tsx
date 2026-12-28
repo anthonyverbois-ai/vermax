@@ -30,7 +30,7 @@ export default function PermanencePMR() {
       <div className="relative z-10 max-w-5xl mx-auto px-4">
         {/* Titre de section aligné avec le reste du site */}
         <div className="text-center mb-10">
-          <h2 className="text-3xl font-semibold text-text-dark mb-2">
+          <h2 className="font-titre text-4xl md:text-5xl font-semibold text-text-dark mb-2">
             Accueil &amp; Accessibilité PMR
           </h2>
           <p className="text-text-light text-base max-w-xl mx-auto">
@@ -111,7 +111,7 @@ export default function PermanencePMR() {
                       href={whatsappPmrUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-medium text-sm px-4 py-2 rounded-xl transition-colors shadow-xs"
+                      className="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-primary-deep font-medium text-sm px-4 py-2 rounded-xl transition-colors shadow-xs"
                     >
                       <WhatsAppIcon className="w-4 h-4" />
                       <span>WhatsApp</span>

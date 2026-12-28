@@ -23,7 +23,7 @@ export default function CarteFidelite() {
           />
           <h3
             id="carte-fidelite-titre"
-            className="text-[6.5cqw] leading-tight font-semibold text-text-dark"
+            className="font-titre text-[8cqw] leading-tight font-semibold text-text-dark"
           >
             Carte de fidélité
           </h3>

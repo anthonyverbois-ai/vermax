@@ -4,7 +4,7 @@ import CarteFidelite from "./CarteFidelite";
 import Bulles from "./Bulles";
 
 // Lucide n'a pas de fer à repasser : icône maison dans le même style (trait 2px, grille 24).
-function Iron({ size = 24, ...props }: LucideProps) {
+function Iron({ size = 24, strokeWidth = 2, ...props }: LucideProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -13,7 +13,7 @@ function Iron({ size = 24, ...props }: LucideProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
@@ -42,21 +42,19 @@ export default function Blanchisserie() {
       <Bulles variante={1} />
       <div className="relative z-10 max-w-5xl mx-auto px-4">
         <div className="text-center mb-10">
-          <h2 className="text-3xl font-semibold text-text-dark">
+          <h2 className="font-titre text-4xl md:text-5xl font-semibold text-text-dark">
             Service blanchisserie &amp; livraison
           </h2>
         </div>
 
-        <ul className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 mb-10">
+        <ul className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8 mb-12">
           {services.map(({ icon: Icon, title }) => (
             <li
               key={title}
-              className="bg-secondary rounded-xl px-4 py-6 flex flex-col items-center text-center gap-3"
+              className="flex flex-col items-center text-center gap-3"
             >
-              <div className="bg-primary/10 text-primary rounded-full p-4">
-                <Icon size={32} aria-hidden="true" />
-              </div>
-              <h3 className="font-semibold text-text-dark">{title}</h3>
+              <Icon className="text-primary" size={48} strokeWidth={1.75} aria-hidden="true" />
+              <h3 className="font-semibold text-text-dark text-lg">{title}</h3>
             </li>
           ))}
         </ul>
@@ -66,7 +64,7 @@ export default function Blanchisserie() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold px-8 py-3 rounded-xl transition-colors shadow-sm"
+            className="inline-flex items-center gap-3 bg-whatsapp hover:bg-whatsapp-dark text-primary-deep font-semibold px-8 py-3 rounded-xl transition-colors shadow-sm"
             aria-label="Réserver un ramassage via WhatsApp"
           >
             <svg

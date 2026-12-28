@@ -11,7 +11,7 @@ export default function MentionsLegales() {
   return (
     <div className="min-h-screen bg-secondary">
       <div className="max-w-2xl mx-auto px-4 py-16">
-        <h1 className="text-3xl font-semibold text-text-dark mb-8">Mentions légales</h1>
+        <h1 className="font-titre text-4xl md:text-5xl font-semibold text-text-dark mb-8">Mentions légales</h1>
 
         <div className="bg-white rounded-xl shadow-sm p-6 md:p-8 space-y-6 text-text-dark">
           <div>
@@ -61,8 +61,7 @@ export default function MentionsLegales() {
           <div>
             <h2 className="font-semibold text-lg mb-1">Hébergeur</h2>
             <p>
-              Netlify, Inc. — 44 Montgomery Street, Suite 300, San Francisco, CA 94104,
-              USA
+              Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis
             </p>
           </div>
         </div>
@@ -70,7 +69,7 @@ export default function MentionsLegales() {
         <div className="mt-8 text-center">
           <Link
             href="/"
-            className="text-primary hover:text-primary-dark font-medium transition-colors"
+            className="text-primary-dark hover:text-primary-deep font-medium transition-colors"
             aria-label="Retour à l'accueil"
           >
             ← Retour à l&apos;accueil

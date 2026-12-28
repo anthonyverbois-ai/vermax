@@ -22,30 +22,70 @@ function TarifRow({ label, price }: { label: string; price: string }) {
   );
 }
 
-/* Carte au même format que « Laverie automatique » : icône + titre, sous-titre, lignes, note. */
-function CarteTarif({
+function TitreBloc({ icon: Icon, titre, sousTitre }: { icon: LucideIcon; titre: string; sousTitre: string }) {
+  return (
+    <div className="text-center">
+      <h3 className="font-titre text-3xl md:text-4xl font-semibold text-text-dark flex items-center justify-center gap-3">
+        <Icon className="text-primary shrink-0" size={30} aria-hidden="true" />
+        {titre}
+      </h3>
+      <p className="mt-2 text-text-light">{sousTitre}</p>
+    </div>
+  );
+}
+
+// Un hublot par machine, comme sur le logo : plus la machine est grande, plus le hublot l'est.
+const TAILLES_HUBLOT = [
+  "w-[23.5vw] max-w-[5.5rem] md:w-36 md:max-w-none text-3xl md:text-5xl",
+  "w-[27.5vw] max-w-[6.5rem] md:w-44 md:max-w-none text-4xl md:text-6xl",
+  "w-[32vw] max-w-[7.75rem] md:w-52 md:max-w-none text-5xl md:text-7xl",
+];
+
+function Hublot({ label, price, taille }: { label: string; price: string; taille: string }) {
+  return (
+    <li className="flex flex-col-reverse items-center gap-3">
+      <span className="text-text-dark font-medium text-sm md:text-lg">{label}</span>
+      <span
+        className={`relative aspect-square rounded-full border-4 border-primary bg-white p-1 md:p-1.5 ${taille}`}
+      >
+        <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border-2 border-primary/30">
+          <svg
+            className="absolute inset-x-0 bottom-0 h-[38%] w-full text-primary"
+            viewBox="0 0 200 80"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0 22 C35 2 65 2 100 20 S165 38 200 16 V80 H0 Z" fill="currentColor" opacity="0.12" />
+            <path d="M0 40 C40 24 70 52 105 38 S165 24 200 40 V80 H0 Z" fill="currentColor" opacity="0.14" />
+          </svg>
+          <strong className="relative font-titre font-semibold leading-none text-primary-dark whitespace-nowrap">
+            {price}
+          </strong>
+        </span>
+      </span>
+    </li>
+  );
+}
+
+/* Une colonne de la feuille de tarifs blanchisserie. */
+function ColonneTarif({
   icon: Icon,
   titre,
-  sousTitre,
   note,
-  className = "",
   children,
 }: {
   icon: LucideIcon;
   titre: string;
-  sousTitre?: string;
   note?: ReactNode;
-  className?: string;
   children: ReactNode;
 }) {
   return (
-    <div className={`bg-white rounded-xl shadow-sm p-6 flex flex-col ${className}`}>
+    <div className="p-6 lg:px-7">
       <div className="flex items-center gap-3 mb-2">
-        <Icon className="text-primary" size={28} aria-hidden="true" />
-        <h3 className="text-xl font-semibold text-text-dark">{titre}</h3>
+        <Icon className="text-primary" size={26} aria-hidden="true" />
+        <h4 className="font-titre text-2xl font-semibold text-text-dark">{titre}</h4>
       </div>
-      {sousTitre && <p className="text-text-light text-sm mb-4">{sousTitre}</p>}
-      <div className="flex-1">{children}</div>
+      {children}
       {note && <p className="mt-4 text-sm text-text-light italic">{note}</p>}
     </div>
   );
@@ -98,56 +138,66 @@ const versLignes = (articles: readonly ArticleDouble[]) =>
 
 export default function Tarifs() {
   const { laverie, literie, lingeMaison, vetements, forfaits } = BUSINESS.pricing;
+  const lavages = laverie.filter((item) => item.label.startsWith("Lavage"));
+  const autres = laverie.filter((item) => !item.label.startsWith("Lavage"));
 
   return (
     <section id="tarifs" className="py-16 md:py-20 bg-secondary relative">
       <Bulles variante={0} />
       <div className="relative z-10 max-w-6xl mx-auto px-4">
-        <h2 className="text-3xl font-semibold text-text-dark text-center mb-10">
+        <h2 className="font-titre text-4xl md:text-5xl font-semibold text-text-dark text-center mb-10">
           Nos tarifs
         </h2>
 
-        {/* Laverie automatique */}
-        <CarteTarif
+        {/* Laverie automatique : pas de carte, les hublots suffisent */}
+        <TitreBloc
           icon={WashingMachine}
           titre="Laverie automatique"
           sousTitre="Machines grande capacité · Lessive incluse"
-          note={<>Rapide et facile d&apos;utilisation · Linge propre et qui sent bon</>}
-          className="max-w-md mx-auto"
-        >
-          <ul>
-            {laverie.map((item) => (
-              <TarifRow key={item.label} label={item.label} price={item.price} />
-            ))}
-          </ul>
-        </CarteTarif>
+        />
+        <ul className="mt-8 flex items-end justify-center gap-2 min-[375px]:gap-3 md:gap-10">
+          {lavages.map((item, i) => (
+            <Hublot
+              key={item.label}
+              label={item.label}
+              price={item.price}
+              taille={TAILLES_HUBLOT[Math.min(i, TAILLES_HUBLOT.length - 1)]}
+            />
+          ))}
+        </ul>
+        <ul className="mt-8 text-center text-lg md:text-xl text-text-dark">
+          {autres.map((item) => (
+            <li key={item.label}>
+              {item.label} : <strong className="font-semibold text-primary-dark">{item.price}</strong>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-center text-sm text-text-light italic">
+          Rapide et facile d&apos;utilisation · Linge propre et qui sent bon
+        </p>
 
-        {/* Blanchisserie — tarifs à la pièce */}
-        <div className="mt-14">
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <Truck className="text-primary" size={28} aria-hidden="true" />
-            <h3 className="text-2xl font-semibold text-text-dark">
-              Blanchisserie &amp; Livraison
-            </h3>
-          </div>
-          <p className="text-text-light text-sm text-center mb-8">
-            Tarifs à la pièce · Ramassage et livraison inclus dans un rayon de 10 km
-          </p>
+        {/* Blanchisserie : une seule feuille de tarifs, trois colonnes */}
+        <div className="mt-16 md:mt-20">
+          <TitreBloc
+            icon={Truck}
+            titre="Blanchisserie & Livraison"
+            sousTitre="Tarifs à la pièce · Ramassage et livraison inclus dans un rayon de 10 km"
+          />
 
-          <div className="grid gap-6 max-w-xl mx-auto lg:max-w-none lg:grid-cols-3 lg:items-start">
-            <CarteTarif icon={BedDouble} titre="Literie">
+          <div className="mt-8 bg-white rounded-xl shadow-sm grid max-w-xl mx-auto divide-y divide-secondary-dark lg:max-w-none lg:grid-cols-3 lg:divide-y-0 lg:divide-x">
+            <ColonneTarif icon={BedDouble} titre="Literie">
               <ul>
                 {literie.map((item) => (
                   <TarifRow key={item.label} label={item.label} price={item.price} />
                 ))}
               </ul>
-            </CarteTarif>
+            </ColonneTarif>
 
-            <CarteTarif icon={Bath} titre="Linge de maison">
+            <ColonneTarif icon={Bath} titre="Linge de maison">
               <TableauPlieRepasse lignes={versLignes(lingeMaison)} />
-            </CarteTarif>
+            </ColonneTarif>
 
-            <CarteTarif
+            <ColonneTarif
               icon={Shirt}
               titre="Vêtements"
               note={
@@ -159,38 +209,38 @@ export default function Tarifs() {
               }
             >
               <TableauPlieRepasse lignes={versLignes(vetements)} />
-            </CarteTarif>
+            </ColonneTarif>
           </div>
         </div>
 
         {/* Forfaits panières — une seule mise en page, ordinateur et téléphone */}
-        <CarteTarif
-          icon={ShoppingBasket}
-          titre="Forfaits panières"
-          sousTitre="Votre linge du quotidien, pris en charge de A à Z · Lavage, séchage, pliage ou repassage"
-          note={
-            <>
+        <div className="mt-16 md:mt-20">
+          <TitreBloc
+            icon={ShoppingBasket}
+            titre="Forfaits panières"
+            sousTitre="Votre linge du quotidien, pris en charge de A à Z · Lavage, séchage, pliage ou repassage"
+          />
+          <div className="mt-8 bg-white rounded-xl shadow-sm p-6 max-w-xl mx-auto">
+            <TableauPlieRepasse
+              premiereColonne="Formule"
+              lignes={forfaits.map((f) => ({
+                key: f.name,
+                label: (
+                  <>
+                    {f.name}
+                    <span className="block text-sm text-text-light">{f.poids}</span>
+                  </>
+                ),
+                plie: f.plie,
+                repasse: f.repasse,
+              }))}
+            />
+            <p className="mt-4 text-sm text-text-light italic">
               Le linge est pesé à la prise en charge. Les forfaits concernent le linge courant.
               Articles délicats ou particuliers : sur devis.
-            </>
-          }
-          className="max-w-xl mx-auto mt-10"
-        >
-          <TableauPlieRepasse
-            premiereColonne="Formule"
-            lignes={forfaits.map((f) => ({
-              key: f.name,
-              label: (
-                <>
-                  {f.name}
-                  <span className="block text-sm text-text-light">{f.poids}</span>
-                </>
-              ),
-              plie: f.plie,
-              repasse: f.repasse,
-            }))}
-          />
-        </CarteTarif>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -66,7 +66,7 @@ export default function Header() {
             href={BUSINESS.instagram.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-full text-rose-600 hover:bg-rose-50 transition-colors flex items-center gap-1.5 text-sm font-semibold"
+            className="p-2 rounded-full text-primary-dark hover:bg-secondary-dark transition-colors flex items-center gap-1.5 text-sm font-semibold"
             aria-label="Rejoindre La Pause Laverie sur Instagram"
             title="S'abonner sur Instagram"
           >
@@ -105,7 +105,7 @@ export default function Header() {
             href={BUSINESS.instagram.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-rose-600 font-semibold py-1"
+            className="inline-flex items-center gap-2 text-primary-dark font-semibold py-1"
             onClick={() => setMenuOpen(false)}
           >
             <InstagramIcon size={20} />
