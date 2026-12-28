@@ -20,8 +20,8 @@ export default function MentionsLegales() {
           </div>
 
           <div>
-            <h2 className="font-semibold text-lg mb-1">SIRET</h2>
-            <p>{BUSINESS.siret}</p>
+            <h2 className="font-semibold text-lg mb-1">SIREN</h2>
+            <p>{BUSINESS.siren}</p>
           </div>
 
           <div>

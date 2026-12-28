@@ -11,7 +11,7 @@ export const BUSINESS = {
   phoneDisplay: "06 47 42 89 49",
   email: "sophiebuchaille@gmail.com",
   owner: "Sophie Buchaille",
-  siret: "123 456 789 00012",
+  siren: "102 026 846",
   hours: "6h00 – 22h00, 7j/7",
   whatsapp: {
     number: "33647428949",
