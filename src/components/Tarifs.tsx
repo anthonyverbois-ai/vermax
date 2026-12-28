@@ -34,35 +34,23 @@ function TitreBloc({ icon: Icon, titre, sousTitre }: { icon: LucideIcon; titre: 
   );
 }
 
-// Un hublot par machine, comme sur le logo.
-// Téléphone : trois cercles identiques et alignés, le niveau d'eau monte avec la capacité.
-// Ordinateur : la place permet d'agrandir le hublot avec la machine.
-const HUBLOTS = [
-  { taille: "md:w-36 md:text-5xl", eau: "h-[24%] md:h-[38%]" },
-  { taille: "md:w-44 md:text-6xl", eau: "h-[36%] md:h-[38%]" },
-  { taille: "md:w-52 md:text-7xl", eau: "h-[48%] md:h-[38%]" },
-];
+// Un hublot par machine, comme sur le logo : plus la machine est grande, plus le hublot l'est.
+// Les trois largeurs (9, 11, 13) gardent les mêmes proportions sur téléphone et sur ordinateur.
+// Chaque machine occupe deux rangées partagées : les cercles sont posés sur la même ligne,
+// les libellés sur la suivante, même si l'un d'eux passe sur deux lignes.
+const GRILLE_HUBLOTS =
+  "grid grid-cols-[minmax(0,9fr)_minmax(0,11fr)_minmax(0,13fr)] gap-x-2 min-[375px]:gap-x-3 gap-y-3 max-w-[22rem] " +
+  "md:grid-cols-[9rem_11rem_13rem] md:gap-x-10 md:max-w-none md:justify-center";
 
-function Hublot({
-  label,
-  price,
-  taille,
-  eau,
-}: {
-  label: string;
-  price: string;
-  taille: string;
-  eau: string;
-}) {
+function Hublot({ label, price }: { label: string; price: string }) {
   return (
-    <li className="flex w-full flex-col-reverse items-center gap-3 text-center md:w-auto">
-      <span className="text-text-dark font-medium text-sm md:text-lg">{label}</span>
-      <span
-        className={`relative aspect-square w-full max-w-28 md:max-w-none rounded-full border-4 border-primary bg-white p-1 md:p-1.5 text-4xl ${taille}`}
-      >
-        <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border-2 border-primary/30">
+    <li className="row-span-2 grid grid-cols-1 grid-rows-subgrid justify-items-center text-center">
+      <span className="row-start-2 text-text-dark font-medium text-sm md:text-lg">{label}</span>
+      <span className="@container relative row-start-1 self-end aspect-square w-full rounded-full border-4 border-primary bg-white">
+        {/* Position absolue, pas h-full : Safari calcule mal une hauteur en % dans un aspect-square à bordure */}
+        <span className="absolute inset-1 md:inset-1.5 flex items-center justify-center overflow-hidden rounded-full border-2 border-primary/30">
           <svg
-            className={`absolute inset-x-0 bottom-0 w-full text-primary ${eau}`}
+            className="absolute inset-x-0 bottom-0 h-[38%] w-full text-primary"
             viewBox="0 0 200 80"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -70,7 +58,7 @@ function Hublot({
             <path d="M0 22 C35 2 65 2 100 20 S165 38 200 16 V80 H0 Z" fill="currentColor" opacity="0.12" />
             <path d="M0 40 C40 24 70 52 105 38 S165 24 200 40 V80 H0 Z" fill="currentColor" opacity="0.14" />
           </svg>
-          <strong className="relative font-titre font-semibold leading-none text-primary-dark whitespace-nowrap">
+          <strong className="relative font-titre text-[35cqw] font-semibold leading-none text-primary-dark whitespace-nowrap">
             {price}
           </strong>
         </span>
@@ -167,14 +155,9 @@ export default function Tarifs() {
           titre="Laverie automatique"
           sousTitre="Machines grande capacité · Lessive incluse"
         />
-        <ul className="mt-8 mx-auto grid max-w-sm grid-cols-3 items-start gap-3 md:flex md:max-w-none md:items-end md:justify-center md:gap-10">
-          {lavages.map((item, i) => (
-            <Hublot
-              key={item.label}
-              label={item.label}
-              price={item.price}
-              {...HUBLOTS[Math.min(i, HUBLOTS.length - 1)]}
-            />
+        <ul className={`mt-8 mx-auto ${GRILLE_HUBLOTS}`}>
+          {lavages.map((item) => (
+            <Hublot key={item.label} label={item.label} price={item.price} />
           ))}
         </ul>
         <ul className="mt-8 text-center text-lg md:text-xl text-text-dark">
