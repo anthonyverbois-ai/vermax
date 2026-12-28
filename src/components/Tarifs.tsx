@@ -34,23 +34,35 @@ function TitreBloc({ icon: Icon, titre, sousTitre }: { icon: LucideIcon; titre: 
   );
 }
 
-// Un hublot par machine, comme sur le logo : plus la machine est grande, plus le hublot l'est.
-const TAILLES_HUBLOT = [
-  "w-[23.5vw] max-w-[5.5rem] md:w-36 md:max-w-none text-3xl md:text-5xl",
-  "w-[27.5vw] max-w-[6.5rem] md:w-44 md:max-w-none text-4xl md:text-6xl",
-  "w-[32vw] max-w-[7.75rem] md:w-52 md:max-w-none text-5xl md:text-7xl",
+// Un hublot par machine, comme sur le logo.
+// Téléphone : trois cercles identiques et alignés, le niveau d'eau monte avec la capacité.
+// Ordinateur : la place permet d'agrandir le hublot avec la machine.
+const HUBLOTS = [
+  { taille: "md:w-36 md:text-5xl", eau: "h-[24%] md:h-[38%]" },
+  { taille: "md:w-44 md:text-6xl", eau: "h-[36%] md:h-[38%]" },
+  { taille: "md:w-52 md:text-7xl", eau: "h-[48%] md:h-[38%]" },
 ];
 
-function Hublot({ label, price, taille }: { label: string; price: string; taille: string }) {
+function Hublot({
+  label,
+  price,
+  taille,
+  eau,
+}: {
+  label: string;
+  price: string;
+  taille: string;
+  eau: string;
+}) {
   return (
-    <li className="flex flex-col-reverse items-center gap-3">
+    <li className="flex w-full flex-col-reverse items-center gap-3 text-center md:w-auto">
       <span className="text-text-dark font-medium text-sm md:text-lg">{label}</span>
       <span
-        className={`relative aspect-square rounded-full border-4 border-primary bg-white p-1 md:p-1.5 ${taille}`}
+        className={`relative aspect-square w-full max-w-28 md:max-w-none rounded-full border-4 border-primary bg-white p-1 md:p-1.5 text-4xl ${taille}`}
       >
         <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border-2 border-primary/30">
           <svg
-            className="absolute inset-x-0 bottom-0 h-[38%] w-full text-primary"
+            className={`absolute inset-x-0 bottom-0 w-full text-primary ${eau}`}
             viewBox="0 0 200 80"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -155,13 +167,13 @@ export default function Tarifs() {
           titre="Laverie automatique"
           sousTitre="Machines grande capacité · Lessive incluse"
         />
-        <ul className="mt-8 flex items-end justify-center gap-2 min-[375px]:gap-3 md:gap-10">
+        <ul className="mt-8 mx-auto grid max-w-sm grid-cols-3 items-start gap-3 md:flex md:max-w-none md:items-end md:justify-center md:gap-10">
           {lavages.map((item, i) => (
             <Hublot
               key={item.label}
               label={item.label}
               price={item.price}
-              taille={TAILLES_HUBLOT[Math.min(i, TAILLES_HUBLOT.length - 1)]}
+              {...HUBLOTS[Math.min(i, HUBLOTS.length - 1)]}
             />
           ))}
         </ul>
